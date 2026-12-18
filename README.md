@@ -24,7 +24,7 @@ Mở `index.html` bằng cách nhấp đúp hoặc kéo thả vào Chrome/Edge. 
 - **Lưu kết quả mỗi lượt** — mục **Kết quả** lưu tối đa 80 lượt đã hoàn thành (thời gian, chế độ, số câu, số đúng/sai, câu sai + đáp án bạn đã chọn + giải thích). Nhấn vào một lượt để xem chi tiết, **Làm lại các câu sai** hoặc xóa khỏi lịch sử.
 - **Câu sai** — danh sách cập nhật liên tục theo tình trạng đúng/sai gần nhất của từng câu (trả lời đúng sẽ gỡ khỏi danh sách); lọc được theo chương/nguồn.
 - **Thi thử** — đồng hồ đếm ngược, không lộ đáp án, chỉ ghi tiến độ khi nộp bài.
-- **Giải thích kèm trích đoạn giáo trình** — sau khi chọn đáp án (và trong lúc xem lại / tra cứu) hiện đoạn trích nguyên văn từ giáo trình hoặc bài giảng (“Theo giáo trình: …”) để đối chiếu, bên cạnh lời giải ngắn.
+- **Giải thích kèm trích đoạn giáo trình** — sau khi chọn đáp án (và trong lúc xem lại / tra cứu) hiện lời giải ngắn; với **69 câu có đoạn trích trực tiếp, sát nội dung câu hỏi** sẽ kèm thêm nguyên văn ngắn từ giáo trình hoặc bài giảng (“Theo giáo trình: …”). Trích đoạn được chọn theo hướng ưu tiên độ chính xác: câu nào không đủ căn cứ trích dẫn trực tiếp thì không gắn đoạn, tránh trích dẫn lan man.
 - **Câu đánh dấu**, **Danh ngôn** (61 câu, ưu tiên câu nói có trong giáo trình), **Tra cứu** toàn bộ 532 câu (tìm không dấu, in/lưu PDF).
 - **Sao lưu / khôi phục** tiến độ, câu sai, lịch sử, lượt đang làm dở ra tệp JSON (mục Kết quả).
 - **Tiến độ** — độ chính xác theo chương/nguồn, lịch sử làm bài, trạng thái lưu tự động.
@@ -33,15 +33,15 @@ Mở `index.html` bằng cách nhấp đúp hoặc kéo thả vào Chrome/Edge. 
 
 ## Nội dung
 
-| Nguồn | Số câu |
+| Nguồn (nhãn gắn với câu hỏi) | Số câu |
 |---|---:|
 | 5 đề thi mẫu (Đề 1–5) | 249 |
 | Câu hỏi theo chương (Chương 1–3) | 115 |
 | Quiz LMS (15 bài × 10 câu, đã lọc trùng) | 148 |
 | Danh ngôn & tác giả (ưu tiên câu nói trong giáo trình) | 61 |
-| **Tổng (đã loại trùng)** | **532** |
+| **Tổng câu hỏi duy nhất (đã loại trùng)** | **532** |
 
-Phân bố theo chương: Chương 1 — 109, Chương 2 — 192, Chương 3 — 170, Danh ngôn — 61.
+Một số câu có thể mang nhiều nhãn nguồn (ví dụ vừa thuộc đề mẫu vừa được xếp theo chương), nên tổng các dòng theo nhãn lớn hơn tổng số câu duy nhất. Phân bố theo chương: Chương 1 — 109, Chương 2 — 192, Chương 3 — 170, Danh ngôn — 61. Trong 471 câu của ngân hàng gốc có 69 câu được gắn trích đoạn giáo trình/bài giảng trực tiếp.
 
 ## Lưu ý
 
@@ -69,7 +69,7 @@ python make_site.py
 ```
 
 Chuỗi này tạo lại `questions.json` từ dữ liệu thô, gán lại chương, áp các chỉnh sửa đáp án đã soát, làm giàu giải thích/trích đoạn giáo trình rồi ghép `src/` thành `index.html` (chỗ chèn dữ liệu là `__DATA__`) và ghi đè `ngan-hang-triet-hoc.md`.
-`excerpts.py` chứa kho trích đoạn giáo trình/bài giảng, `topics.py` phân loại chủ đề, `fix_data.py` ghi lại các đáp án đã sửa.
+`snippets.py` là bộ chọn trích đoạn giáo trình/bài giảng đang dùng (ưu tiên độ chính xác, có các câu trích đã kiểm chứng thủ công trong `MANUAL`); `excerpts.py` là kho trích đoạn cũ, `topics.py` phân loại chủ đề, `fix_data.py` ghi lại các đáp án đã sửa.
 `app_template.html` là bản v3 cũ, không còn được dùng.
 
 ## Deploy lên GitHub Pages
